@@ -1,0 +1,323 @@
+/* ==============================
+   TOGETHERSPACE - GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #c66f8c;
+    --primary-dark: #a94f70;
+    --pink-light: #fff0f4;
+    --pink-soft: #f9e4eb;
+    --cream: #fffaf6;
+    --text: #604b52;
+    --muted: #987f86;
+    --border: #f1dce2;
+    --white: #ffffff;
+    --shadow: 0 8px 25px rgba(169, 79, 112, 0.08);
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #fff5f6, #fffaf2);
+    color: var(--text);
+    padding: 25px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   MAIN CONTAINERS
+============================== */
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    margin: 50px auto;
+    background: var(--white);
+    padding: 38px 32px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 52px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: var(--primary-dark);
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: var(--primary-dark);
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 8px 0 25px;
+}
+
+/* ==============================
+   FORMS AND INPUTS
+============================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+form[hidden] {
+    display: none;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    background: #fffdfc;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(198, 111, 140, 0.10);
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button,
+.submit-btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 11px;
+    background: var(--primary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover,
+.submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    flex: 1;
+    background: var(--pink-light);
+    color: var(--primary-dark);
+}
+
+.tabs button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* ==============================
+   DASHBOARD LAYOUT
+============================== */
+
+.dashboard-container,
+.dashboard {
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.dashboard-header {
+    background: var(--white);
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+}
+
+/* ==============================
+   SECTION CARDS
+============================== */
+
+.section-card {
+    background: var(--white);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 18px;
+    border: 1px solid #f8e9ed;
+    box-shadow: var(--shadow);
+}
+
+.section-card h2 {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+}
+
+/* ==============================
+   MESSAGES AND CHAT
+============================== */
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message-card {
+    background: var(--pink-light);
+    padding: 15px;
+    border-radius: 14px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.chat-read-status {
+    text-align: right;
+    font-size: 12px;
+    color: var(--primary);
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+/* ==============================
+   NOTIFICATIONS
+============================== */
+
+#notificationBell {
+    background: var(--primary);
+    border-radius: 12px;
+    padding: 12px 18px;
+}
+
+#unreadCount {
+    background: white;
+    color: var(--primary-dark);
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+#notificationPanel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 16px;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* ==============================
+   PHOTOS
+============================== */
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+/* ==============================
+   MESSAGES AND STATUS
+============================== */
+
+#message {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--primary-dark);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 28px 20px;
+    }
+
+    .dashboard-container,
+    .dashboard {
+        margin: 10px auto;
+    }
+
+    .dashboard-header {
+        padding: 20px;
+    }
+
+    .section-card {
+        padding: 18px;
+        margin: 15px 0;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+}

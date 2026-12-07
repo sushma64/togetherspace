@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TogetherSpace - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* DASHBOARD LAYOUT */
+
+        body {
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 35px;
+            text-align: left;
+        }
+
+        .dashboard-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-heading .logo {
+            text-align: center;
+        }
+
+        .dashboard-heading h1,
+        .dashboard-heading h2,
+        .dashboard-heading p {
+            text-align: center;
+        }
+
+        .section-card {
+            background: #fffafa;
+            padding: 26px;
+            margin: 25px 0;
+            border-radius: 18px;
+            border: 1px solid #f1dce2;
+            box-shadow: 0 6px 22px rgba(169, 79, 112, 0.07);
+        }
+
+        .section-card h2,
+        .section-card h3 {
+            text-align: center;
+        }
+
+        .section-card textarea,
+        .section-card select,
+        .section-card input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0 15px;
+            border: 1px solid #e8cbd4;
+            border-radius: 11px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .section-card textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .feature-note {
+            text-align: center;
+            color: #956477;
+            margin-bottom: 20px;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #f0d4dc;
+            margin: 28px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* NOTIFICATIONS */
+
+        #notificationBell {
+            width: 100%;
+            background: #b45d78;
+        }
+
+        #unreadCount {
+            display: inline-block;
+            background: white;
+            color: #b45d78;
+            border-radius: 50%;
+            min-width: 22px;
+            padding: 3px;
+            margin-left: 6px;
+            text-align: center;
+        }
+
+        .notification-card,
+        .update-card,
+        .chat-card {
+            background: white;
+            border: 1px solid #f0d4dc;
+            border-radius: 14px;
+            padding: 17px;
+            margin: 13px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-card.unread {
+            background: #ffeaf0;
+            border-left: 4px solid #b45d78;
+        }
+
+        .notification-card p {
+            margin: 6px 0;
+        }
+
+        .notification-time,
+        .update-time,
+        .chat-time {
+            color: #888;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .update-card h4,
+        .chat-card h4 {
+            color: #b45d78;
+            margin-bottom: 8px;
+        }
+
+        /* CHAT */
+
+        .chat-card {
+            max-width: 85%;
+        }
+
+        .chat-card.my-message {
+            margin-left: auto;
+            background: #ffeaf0;
+        }
+
+        .chat-card.partner-message {
+            margin-right: auto;
+        }
+
+        .chat-read-status {
+            text-align: right;
+            font-size: 12px;
+            color: #b45d78;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .chat-input {
+            min-height: 65px !important;
+        }
+
+        /* PHOTOS */
+
+        .photo-image {
+            width: 100%;
+            max-width: 350px;
+            display: block;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-btn {
+            background: #fff0f2 !important;
+            color: #b34c69 !important;
+            border: 1px solid #efc4d0 !important;
+            padding: 8px 13px !important;
+            font-size: 12px !important;
+            border-radius: 9px !important;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #f9dce4 !important;
+            transform: translateY(-1px);
+        }
+
+        .item-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .submit-btn {
+            margin-top: 8px;
+        }
+
+        #message,
+        #updateMessage,
+        #dateMessage,
+        #photoMessage,
+        #chatStatus,
+        #quickStatusMessage {
+            color: #a94f70;
+            margin-top: 12px;
+        }
+
+        #spaceSection {
+            text-align: center;
+        }
+
+        #spaceSection input {
+            max-width: 450px;
+            display: block;
+            margin: 12px auto;
+        }
+
+        #inviteCode {
+            letter-spacing: 3px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+                margin: 10px auto;
+            }
+
+            .section-card {
+                padding: 17px;
+                margin: 17px 0;
+            }
+
+            .chat-card {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="dashboard-heading">
+        <div class="logo">♡</div>
+        <h1>TogetherSpace</h1>
+        <p class="subtitle">Our little world, just for us.</p>
+
+        <h2 id="welcome">Welcome ♡</h2>
+        <p id="userEmail"></p>
+        <p class="subtitle">Two hearts, one private space.</p>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+
+    <div id="notificationSection" class="section-card">
+
+        <button type="button" id="notificationBell" class="submit-btn">
+            🔔 Notifications
+            <span id="unreadCount">0</span>
+        </button>
+
+        <div id="notificationPanel" class="hidden">
+            <h3>Your Notifications ♡</h3>
+
+            <div id="notificationsList">
+                <p>Loading notifications...</p>
+            </div>
+
+            <button type="button" class="submit-btn"
+                    id="refreshNotificationsBtn">
+                Refresh Notifications
+            </button>
+        </div>
+    </div>
+
+    <!-- PRIVATE SPACE -->
+
+    <div id="spaceSection" class="section-card">
+
+        <h2>Our Private Space ♡</h2>
+
+        <div id="createSection">
+            <p>Create your own private space and invite your partner.</p>
+
+            <button class="submit-btn" id="createSpaceBtn">
+                Create Our Space ♡
+            </button>
+        </div>
+
+        <div id="inviteSection" hidden>
+            <h3>Your Invitation Code</h3>
+            <h2 id="inviteCode"></h2>
+            <p>Share this code privately with your partner.</p>
+        </div>
+
+        <div id="joinSection">
+            <h3>Already have an invitation code?</h3>
+
+            <input type="text" id="inviteInput"
+                   placeholder="Enter invitation code">
+
+            <button class="submit-btn" id="joinSpaceBtn">
+                Join Our Space ♡
+            </button>
+        </div>
+
+        <div id="connectedSection" hidden>
+            <h2>You're Connected! ♡</h2>
+            <p>Your private space is ready for both of you.</p>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <!-- TODAY'S UPDATES -->
+
+    <div id="updatesSection" class="section-card hidden">
+
+        <h2>Today's Updates ♡</h2>
+        <p class="feature-note">Share a little about your day.</p>
+
+        <form id="updateForm">
+
+            <label for="updateText">How was your day?</label>
+            <textarea id="updateText"
+                      placeholder="Tell your partner about your day..."
+                      maxlength="1000" required></textarea>
+
+            <label for="mood">Choose your mood</label>
+
+            <select id="mood" required>
+                <option value="">Select your mood</option>
+                <option value="Happy">😊 Happy</option>
+                <option value="Excited">🤩 Excited</option>
+                <option value="Loved">🥰 Loved</option>
+                <option value="Calm">😌 Calm</option>
+                <option value="Sad">😔 Sad</option>
+                <option value="Tired">😴 Tired</option>
+                <option value="Stressed">😟 Stressed</option>
+                <option value="Okay">🙂 Okay</option>
+            </select>
+
+            <label for="availability">Your availability</label>
+
+            <select id="availability" required>
+                <option value="">Select availability</option>
+                <option value="Free">Free to talk</option>
+                <option value="Busy">Busy</option>
+                <option value="Sleeping">Sleeping</option>
+                <option value="Studying">Studying</option>
+                <option value="Working">Working</option>
+            </select>
+
+            <button type="submit" class="submit-btn" id="shareUpdateBtn">
+                Share Today's Update ♡
+            </button>
+
+        </form>
+
+        <p id="updateMessage"></p>
+
+        <hr class="section-divider">
+
+        <h3>Our Daily Moments ♡</h3>
+
+        <div id="updatesList">
+            <p>Loading updates...</p>
+        </div>
+
+        <button class="submit-btn" id="refreshUpdatesBtn">
+            Refresh Updates
+        </button>
+    </div>
+
+    <!-- SPECIAL DATES -->
+
+    <div id="specialDatesSection" class="section-card hidden">
+
+        <h2>Our Special Dates 🎂</h2>
+        <p class="feature-note">
+            Save the little dates that mean so much to us. ♡
+        </p>
+
+        <form id="specialDateForm">
+
+            <label for="dateTitle">Special occasion</label>
+
+            <input type="text" id="dateTitle"
+                   placeholder="e.g. Anniversary, Birthday..."
+                   maxlength="100" required>
+
+            <label for="eventDate">Choose date</label>
+            <input type="date" id="eventDate" required>
+
+            <button type="submit" class="submit-btn">
+                Save Special Date ♡
+            </button>
+
+        </form>
+
+        <p id="dateMessage"></p>
+
+        <hr class="section-divider">
+
+        <h3>Our Calendar of Memories ♡</h3>
+
+        <div id="specialDatesList">
+            <p>Loading special dates...</p>
+        </div>
+
+        <button class="submit-btn" id="refreshDatesBtn">
+            Refresh Special Dates
+        </button>
+    </div>
+
+    <!-- DAILY PHOTOS -->
+
+    <div id="photoSection" class="section-card hidden">
+
+        <h2>Our Daily Photos 📸</h2>
+        <p class="feature-note">Share little moments from your day. ♡</p>
+
+        <form id="photoForm" enctype="multipart/form-data">
+
+            <label for="dailyPhoto">Choose a photo</label>
+
+            <input type="file" id="dailyPhoto"
+                   name="photo" accept="image/*" required>
+
+            <button type="submit" class="submit-btn">
+                Upload Photo ♡
+            </button>
+
+        </form>
+
+        <p id="photoMessage"></p>
+
+        <hr class="section-divider">
+
+        <h3>Our Photo Memories ♡</h3>
+
+        <div id="photosList">
+            <p>Loading photos...</p>
+        </div>
+
+        <button type="button" class="submit-btn" id="refreshPhotosBtn">
+            Refresh Photos
+        </button>
+    </div>
+
+    <!-- QUICK AVAILABILITY -->
+
+    <div id="quickStatusSection" class="section-card hidden">
+
+        <h2>Quick Availability 💬</h2>
+        <p class="feature-note">
+            Let your partner know when you're free. ♡
+        </p>
+
+        <label for="quickAvailability">Your current status</label>
+
+        <select id="quickAvailability">
+            <option value="Free">🟢 Free to talk</option>
+            <option value="Busy">🔴 Busy</option>
+            <option value="Sleeping">😴 Sleeping</option>
+            <option value="Studying">📚 Studying</option>
+            <option value="Working">💻 Working</option>
+        </select>
+
+        <button type="button" class="submit-btn" id="saveQuickStatusBtn">
+            Update My Status ♡
+        </button>
+
+        <p id="quickStatusMessage"></p>
+
+        <hr class="section-divider">
+
+        <h3>Our Current Status ♡</h3>
+
+        <div id="quickStatusList">
+            <p>Loading statuses...</p>
+        </div>
+
+        <button type="button" class="submit-btn" id="refreshQuickStatusBtn">
+            Refresh Status
+        </button>
+    </div>
+
+    <!-- LITTLE MESSAGES -->
+
+    <div id="chatSection" class="section-card hidden">
+
+        <h2>Little Messages 💌</h2>
+        <p class="feature-note">
+            Small messages, special moments. ♡
+        </p>
+
+        <form id="chatForm">
+
+            <textarea id="chatInput"
+                      class="chat-input"
+                      placeholder="Write a little message..."
+                      maxlength="1000" required></textarea>
+
+            <button type="submit" class="submit-btn" id="sendMessageBtn">
+                Send Message ♡
+            </button>
+
+        </form>
+
+        <p id="chatStatus"></p>
+
+        <hr class="section-divider">
+
+        <h3>Our Conversation ♡</h3>
+
+        <div id="messagesList">
+            <p>Loading messages...</p>
+        </div>
+
+        <button class="submit-btn" id="refreshMessagesBtn">
+            Refresh Messages
+        </button>
+    </div>
+
+    <button class="submit-btn" id="logoutBtn"
+            style="width:100%; margin-top:20px;">
+        Logout
+    </button>
+
+</div>
+
+<script>
+    const message = document.getElementById("message");
+    let currentUserId = null;
+
+    // COMMON DELETE BUTTON
+
+    function createDeleteButton(url, reloadFunction) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "item-actions";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "delete-btn";
+        button.textContent = "🗑 Delete";
+
+        button.addEventListener("click", async (event) => {
+            event.stopPropagation();
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this item? This cannot be undone."
+            );
+
+            if (!confirmed) return;
+
+            button.disabled = true;
+            button.textContent = "Deleting...";
+
+            try {
+                const response = await fetch(url, {
+                    method: "DELETE"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    alert(data.message || "Unable to delete this item.");
+                    button.disabled = false;
+                    button.textContent = "🗑 Delete";
+                    return;
+                }
+
+                await reloadFunction();
+
+            } catch (error) {
+                alert("Unable to delete this item. Please try again.");
+                button.disabled = false;
+                button.textContent = "🗑 Delete";
+            }
+        });
+
+        wrapper.appendChild(button);
+        return wrapper;
+    }
+
+    // LOAD USER
+
+    async function loadUser() {
+        try {
+            const response = await fetch("/api/me");
+
+            if (!response.ok) {
+                window.location.href = "/";
+                return;
+            }
+
+            const data = await response.json();
+
+            document.getElementById("welcome").textContent =
+                "Welcome, " + data.user.name + " ♡";
+
+            document.getElementById("userEmail").textContent =
+                data.user.email;
+
+            currentUserId = data.user.id;
+
+        } catch (error) {
+            message.textContent = "Unable to load your account.";
+        }
+    }
+
+    // SHOW FEATURE SECTIONS
+
+    function showFeatureSections() {
+        document.getElementById("updatesSection").classList.remove("hidden");
+        document.getElementById("chatSection").classList.remove("hidden");
+        document.getElementById("specialDatesSection").classList.remove("hidden");
+        document.getElementById("photoSection").classList.remove("hidden");
+        document.getElementById("quickStatusSection").classList.remove("hidden");
+
+        loadQuickStatuses();
+        loadPhotos();
+        loadSpecialDates();
+        loadUpdates();
+        loadMessages();
+    }
+
+    // LOAD PRIVATE SPACE
+
+    async function loadSpace() {
+        try {
+            const response = await fetch("/api/my-space");
+
+            if (!response.ok) return;
+
+            const data = await response.json();
+
+            if (data.space) {
+                document.getElementById("createSection").hidden = true;
+                document.getElementById("joinSection").hidden = true;
+
+                if (data.space.partner_id) {
+                    document.getElementById("inviteSection").hidden = true;
+                    document.getElementById("connectedSection").hidden = false;
+                } else {
+                    document.getElementById("inviteCode").textContent =
+                        data.space.invite_code;
+
+                    document.getElementById("inviteSection").hidden = false;
+                }
+
+                showFeatureSections();
+            }
+
+        } catch (error) {
+            console.error("Space loading error:", error);
+        }
+    }
+
+    // CREATE SPACE
+
+    document.getElementById("createSpaceBtn")
+        .addEventListener("click", async () => {
+
+        try {
+            const response = await fetch("/api/create-space", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({})
+            });
+
+            const data = await response.json();
+            message.textContent = data.message;
+
+            if (data.success) {
+                document.getElementById("createSection").hidden = true;
+                document.getElementById("inviteCode").textContent =
+                    data.space.invite_code;
+
+                document.getElementById("inviteSection").hidden = false;
+                document.getElementById("joinSection").hidden = true;
+
+                showFeatureSections();
+            }
+
+        } catch (error) {
+            message.textContent = "Unable to create your space.";
+        }
+    });
+
+    // JOIN SPACE
+
+    document.getElementById("joinSpaceBtn")
+        .addEventListener("click", async () => {
+
+        const inviteCode =
+            document.getElementById("inviteInput").value.trim();
+
+        if (!inviteCode) {
+            message.textContent = "Please enter your invitation code.";
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/join-space", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ inviteCode })
+            });
+
+            const data = await response.json();
+            message.textContent = data.message;
+
+            if (data.success) {
+                document.getElementById("createSection").hidden = true;
+                document.getElementById("joinSection").hidden = true;
+                document.getElementById("inviteSection").hidden = true;
+                document.getElementById("connectedSection").hidden = false;
+
+                showFeatureSections();
+            }
+
+        } catch (error) {
+            message.textContent = "Unable to join the space.";
+        }
+    });
+
+    // SHARE DAILY UPDATE
+
+    document.getElementById("updateForm")
+        .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const updateText =
+            document.getElementById("updateText").value.trim();
+
+        const mood = document.getElementById("mood").value;
+        const availability = document.getElementById("availability").value;
+        const updateMessage = document.getElementById("updateMessage");
+
+        if (!updateText || !mood || !availability) {
+            updateMessage.textContent = "Please complete all fields.";
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/daily-update", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ updateText, mood, availability })
+            });
+
+            const data = await response.json();
+            updateMessage.textContent = data.message;
+
+            if (data.success) {
+                document.getElementById("updateForm").reset();
+                loadUpdates();
+            }
+
+        } catch (error) {
+            updateMessage.textContent = "Unable to share your update.";
+        }
+    });
+
+    // LOAD DAILY UPDATES
+
+    async function loadUpdates() {
+        const updatesList = document.getElementById("updatesList");
+
+        try {
+            const response = await fetch("/api/daily-updates");
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                updatesList.textContent =
+                    data.message || "Unable to load updates.";
+                return;
+            }
+
+            updatesList.innerHTML = "";
+
+            if (data.updates.length === 0) {
+                updatesList.textContent =
+                    "No updates yet today. Share your first moment! ♡";
+                return;
+            }
+
+            data.updates.forEach(update => {
+                const card = document.createElement("div");
+                card.className = "update-card";
+
+                const heading = document.createElement("h4");
+                heading.textContent = "♡ " + update.name;
+
+                const text = document.createElement("p");
+                text.textContent =
+                    update.update_text || "No message shared today.";
+
+                const mood = document.createElement("p");
+                mood.textContent =
+                    "😊 Mood: " + (update.mood || "Not selected");
+
+                const availability = document.createElement("p");
+                availability.textContent =
+                    "💬 Availability: " +
+                    (update.availability || "Not selected");
+
+                const time = document.createElement("p");
+                time.className = "update-time";
+                time.textContent =
+                    new Date(update.created_at).toLocaleString("en-IN");
+
+                card.append(heading, text, mood, availability, time);
+
+                if (Number(update.user_id) === Number(currentUserId)) {
+                    card.appendChild(
+                        createDeleteButton(
+                            `/api/daily-updates/${update.id}`,
+                            loadUpdates
+                        )
+                    );
+                }
+
+                updatesList.appendChild(card);
+            });
+
+        } catch (error) {
+            updatesList.textContent = "Unable to load today's updates.";
+        }
+    }
+
+    document.getElementById("refreshUpdatesBtn")
+        .addEventListener("click", loadUpdates);
+
+    // SEND LITTLE MESSAGE
+
+    document.getElementById("chatForm")
+        .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const chatInput = document.getElementById("chatInput");
+        const chatStatus = document.getElementById("chatStatus");
+        const messageText = chatInput.value.trim();
+
+        if (!messageText) {
+            chatStatus.textContent = "Please write a message first.";
+            return;
+        }
+
+        const sendButton = document.getElementById("sendMessageBtn");
+        sendButton.disabled = true;
+
+        try {
+            const response = await fetch("/api/send-message", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: messageText })
+            });
+
+            const data = await response.json();
+            chatStatus.textContent = data.message;
+
+            if (response.ok && data.success) {
+                chatInput.value = "";
+                await loadMessages();
+            }
+
+        } catch (error) {
+            chatStatus.textContent = "Unable to send your message.";
+        } finally {
+            sendButton.disabled = false;
+        }
+    });
+
+    // LOAD LITTLE MESSAGES WITH READ RECEIPTS
+
+    async function loadMessages() {
+        const messagesList = document.getElementById("messagesList");
+
+        try {
+            const response = await fetch("/api/messages");
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                messagesList.textContent =
+                    data.message || "Unable to load messages.";
+                return;
+            }
+
+            messagesList.innerHTML = "";
+
+            if (!Array.isArray(data.messages) || data.messages.length === 0) {
+                messagesList.textContent =
+                    "No messages yet. Send the first little message! 💌";
+                return;
+            }
+
+            data.messages.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "chat-card";
+
+                const isMyMessage =
+                    Number(item.user_id) === Number(currentUserId);
+
+                card.classList.add(
+                    isMyMessage ? "my-message" : "partner-message"
+                );
+
+                const heading = document.createElement("h4");
+                heading.textContent = "♡ " + item.name;
+
+                const text = document.createElement("p");
+                text.textContent = item.message;
+
+                const time = document.createElement("p");
+                time.className = "chat-time";
+                time.textContent =
+                    new Date(item.created_at).toLocaleString("en-IN");
+
+                card.append(heading, text, time);
+
+                if (isMyMessage) {
+                    const readStatus = document.createElement("p");
+                    readStatus.className = "chat-read-status";
+
+                    readStatus.textContent = item.is_read
+                        ? "Read ✓✓"
+                        : "Sent ✓";
+
+                    card.appendChild(readStatus);
+
+                    card.appendChild(
+                        createDeleteButton(
+                            `/api/messages/${item.id}`,
+                            loadMessages
+                        )
+                    );
+                }
+
+                messagesList.appendChild(card);
+            });
+
+        } catch (error) {
+            messagesList.textContent = "Unable to load messages.";
+        }
+    }
+
+    document.getElementById("refreshMessagesBtn")
+        .addEventListener("click", loadMessages);
+
+    // AUTOMATIC MESSAGE AND READ RECEIPT REFRESH
+
+    setInterval(() => {
+        const section = document.getElementById("chatSection");
+
+        if (section && !section.classList.contains("hidden")) {
+            loadMessages();
+        }
+    }, 5000);
+
+    // ADD SPECIAL DATE
+
+    document.getElementById("specialDateForm")
+        .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const title = document.getElementById("dateTitle").value.trim();
+        const eventDate = document.getElementById("eventDate").value;
+        const dateMessage = document.getElementById("dateMessage");
+
+        if (!title || !eventDate) {
+            dateMessage.textContent = "Please enter all details.";
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/special-dates", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ title, eventDate })
+            });
+
+            const data = await response.json();
+            dateMessage.textContent = data.message;
+
+            if (response.ok && data.success) {
+                document.getElementById("specialDateForm").reset();
+                await loadSpecialDates();
+            }
+
+        } catch (error) {
+            dateMessage.textContent = "Unable to save special date.";
+        }
+    });
+
+    // LOAD SPECIAL DATES
+
+    async function loadSpecialDates() {
+        const datesList = document.getElementById("specialDatesList");
+
+        try {
+            const response = await fetch("/api/special-dates");
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                datesList.textContent =
+                    data.message || "Unable to load special dates.";
+                return;
+            }
+
+            datesList.innerHTML = "";
+
+            if (data.dates.length === 0) {
+                datesList.textContent =
+                    "No special dates saved yet. Add your first memory! ♡";
+                return;
+            }
+
+            data.dates.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "update-card";
+
+                const heading = document.createElement("h4");
+                heading.textContent = "♡ " + item.title;
+
+                const date = document.createElement("p");
+                date.textContent = new Date(item.event_date)
+                    .toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "UTC"
+                    });
+
+                const addedBy = document.createElement("p");
+                addedBy.textContent = "Added by: " + item.name;
+
+                card.append(heading, date, addedBy);
+
+                if (Number(item.user_id) === Number(currentUserId)) {
+                    card.appendChild(
+                        createDeleteButton(
+                            `/api/special-dates/${item.id}`,
+                            loadSpecialDates
+                        )
+                    );
+                }
+
+                datesList.appendChild(card);
+            });
+
+        } catch (error) {
+            datesList.textContent = "Unable to load special dates.";
+        }
+    }
+
+    document.getElementById("refreshDatesBtn")
+        .addEventListener("click", loadSpecialDates);
+
+    // DAILY PHOTO UPLOAD
+
+    document.getElementById("photoForm")
+        .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const photoInput = document.getElementById("dailyPhoto");
+        const photoMessage = document.getElementById("photoMessage");
+
+        if (!photoInput.files.length) {
+            photoMessage.textContent = "Please select a photo.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("photo", photoInput.files[0]);
+
+        try {
+            const response = await fetch("/api/upload-photo", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            photoMessage.textContent = data.message;
+
+            if (response.ok && data.success) {
+                document.getElementById("photoForm").reset();
+                await loadPhotos();
+            }
+
+        } catch (error) {
+            photoMessage.textContent = "Unable to upload photo.";
+        }
+    });
+
+    // LOAD DAILY PHOTOS
+
+    async function loadPhotos() {
+        const photosList = document.getElementById("photosList");
+
+        try {
+            const response = await fetch("/api/photos");
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                photosList.textContent =
+                    data.message || "Unable to load photos.";
+                return;
+            }
+
+            photosList.innerHTML = "";
+
+            if (data.photos.length === 0) {
+                photosList.textContent =
+                    "No photos shared yet. Add your first memory! ♡";
+                return;
+            }
+
+            data.photos.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "update-card";
+
+                const image = document.createElement("img");
+                image.src = item.photo_path;
+                image.alt = "Shared daily memory";
+                image.className = "photo-image";
+
+                const name = document.createElement("p");
+                name.textContent = "Shared by: " + item.name;
+
+                const date = document.createElement("p");
+                date.textContent =
+                    new Date(item.created_at).toLocaleString("en-IN");
+
+                card.append(image, name, date);
+
+                if (Number(item.user_id) === Number(currentUserId)) {
+                    card.appendChild(
+                        createDeleteButton(
+                            `/api/photos/${item.id}`,
+                            loadPhotos
+                        )
+                    );
+                }
+
+                photosList.appendChild(card);
+            });
+
+        } catch (error) {
+            photosList.textContent = "Unable to load photos.";
+        }
+    }
+
+    document.getElementById("refreshPhotosBtn")
+        .addEventListener("click", loadPhotos);
+
+    // SAVE QUICK AVAILABILITY
+
+    document.getElementById("saveQuickStatusBtn")
+        .addEventListener("click", async () => {
+
+        const availability =
+            document.getElementById("quickAvailability").value;
+
+        const statusMessage =
+            document.getElementById("quickStatusMessage");
+
+        try {
+            const response = await fetch("/api/quick-status", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ availability })
+            });
+
+            const data = await response.json();
+            statusMessage.textContent = data.message;
+
+            if (response.ok && data.success) {
+                await loadQuickStatuses();
+            }
+
+        } catch (error) {
+            statusMessage.textContent = "Unable to update your status.";
+        }
+    });
+
+    // LOAD QUICK AVAILABILITY
+
+    async function loadQuickStatuses() {
+        const statusList = document.getElementById("quickStatusList");
+
+        try {
+            const response = await fetch("/api/quick-status");
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                statusList.textContent =
+                    data.message || "Unable to load statuses.";
+                return;
+            }
+
+            statusList.innerHTML = "";
+
+            if (data.statuses.length === 0) {
+                statusList.textContent =
+                    "No statuses shared yet. Update your status! ♡";
+                return;
+            }
+
+            data.statuses.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "update-card";
+
+                const heading = document.createElement("h4");
+                heading.textContent = "♡ " + item.name;
+
+                const status = document.createElement("p");
+
+                const statusIcons = {
+                    Free: "🟢",
+                    Busy: "🔴",
+                    Sleeping: "😴",
+                    Studying: "📚",
+                    Working: "💻"
+                };
+
+                status.textContent =
+                    (statusIcons[item.availability] || "💬") +
+                    " " + item.availability;
+
+                const time = document.createElement("p");
+                time.className = "update-time";
+                time.textContent =
+                    "Last updated: " +
+                    new Date(item.updated_at).toLocaleString("en-IN");
+
+                card.append(heading, status, time);
+                statusList.appendChild(card);
+            });
+
+        } catch (error) {
+            statusList.textContent = "Unable to load statuses.";
+        }
+    }
+
+    // AUTOMATIC STATUS REFRESH
+
+    setInterval(() => {
+        const section = document.getElementById("quickStatusSection");
+
+        if (section && !section.classList.contains("hidden")) {
+            loadQuickStatuses();
+        }
+    }, 10000);
+
+    document.getElementById("refreshQuickStatusBtn")
+        .addEventListener("click", loadQuickStatuses);
+
+    // TOGGLE NOTIFICATION PANEL
+
+    document.getElementById("notificationBell")
+        .addEventListener("click", () => {
+
+        const panel = document.getElementById("notificationPanel");
+        panel.classList.toggle("hidden");
+
+        if (!panel.classList.contains("hidden")) {
+            loadNotifications();
+        }
+    });
+
+    // LOAD NOTIFICATIONS
+
+    async function loadNotifications() {
+        const notificationsList =
+            document.getElementById("notificationsList");
+
+        try {
+            const response = await fetch("/api/notifications");
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                notificationsList.textContent =
+                    data.message || "Unable to load notifications.";
+                return;
+            }
+
+            document.getElementById("unreadCount").textContent =
+                data.unreadCount;
+
+            notificationsList.innerHTML = "";
+
+            if (data.notifications.length === 0) {
+                notificationsList.textContent = "No notifications yet. ♡";
+                return;
+            }
+
+            data.notifications.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "notification-card";
+
+                if (!item.is_read) {
+                    card.classList.add("unread");
+                }
+
+                const heading = document.createElement("h4");
+                heading.textContent =
+                    "♡ " + (item.sender_name || "TogetherSpace");
+
+                const text = document.createElement("p");
+                text.textContent = item.message;
+
+                const time = document.createElement("p");
+                time.className = "notification-time";
+                time.textContent =
+                    new Date(item.created_at).toLocaleString("en-IN");
+
+                card.append(heading, text, time);
+
+                // DELETE NOTIFICATION
+
+                card.appendChild(
+                    createDeleteButton(
+                        `/api/notifications/${item.id}`,
+                        loadNotifications
+                    )
+                );
+
+                // MARK AS READ WHEN CARD IS CLICKED
+
+                card.addEventListener("click", async () => {
+                    if (item.is_read) return;
+
+                    try {
+                        const readResponse = await fetch(
+                            `/api/notifications/${item.id}/read`,
+                            { method: "POST" }
+                        );
+
+                        const readData = await readResponse.json();
+
+                        if (readResponse.ok && readData.success) {
+                            loadNotifications();
+                        }
+
+                    } catch (error) {
+                        console.error(
+                            "Mark notification error:", error
+                        );
+                    }
+                });
+
+                notificationsList.appendChild(card);
+            });
+
+        } catch (error) {
+            notificationsList.textContent =
+                "Unable to load notifications.";
+        }
+    }
+
+    document.getElementById("refreshNotificationsBtn")
+        .addEventListener("click", loadNotifications);
+
+    // LOGOUT
+
+    document.getElementById("logoutBtn")
+        .addEventListener("click", async () => {
+
+        try {
+            const response = await fetch("/api/logout", {
+                method: "POST"
+            });
+
+            if (response.ok) {
+                window.location.href = "/";
+            }
+
+        } catch (error) {
+            message.textContent = "Unable to logout. Please try again.";
+        }
+    });
+
+    // INITIAL LOAD
+
+    async function initializeDashboard() {
+        await loadUser();
+
+        if (currentUserId !== null) {
+            await loadSpace();
+        }
+    }
+
+    initializeDashboard();
+
+</script>
+
+</body>
+</html>
